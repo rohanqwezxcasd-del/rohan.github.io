@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfolio of Rathod Rohan, student and aspiring web developer.">
+<title>Rathod Rohan | Portfolio</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a30;--text:#eef2ff;--muted:#aab4ce;--accent:#7c9cff;--accent2:#54e0c1;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:radial-gradient(circle at 80% 5%,#1b2c55 0,transparent 30%),var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1100px,90%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:rgba(11,16,32,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;letter-spacing:.5px;font-size:1.2rem}.logo span{color:var(--accent2)}
+.links{display:flex;gap:26px;color:var(--muted);font-size:.95rem}.links a:hover{color:var(--accent2)}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:8px}
+.hero{min-height:590px;display:grid;grid-template-columns:1.4fr .8fr;align-items:center;gap:55px;padding:75px 0}
+.tag{display:inline-block;color:var(--accent2);border:1px solid rgba(84,224,193,.3);background:rgba(84,224,193,.08);padding:7px 13px;border-radius:30px;font-size:.85rem}
+h1{font-size:clamp(2.8rem,6vw,5rem);line-height:1.05;margin:22px 0 16px;letter-spacing:-2px}
+h1 span{color:var(--accent)}
+.lead{font-size:1.12rem;color:var(--muted);max-width:620px}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:700;background:linear-gradient(120deg,var(--accent),#9b8cff);color:#091126}
+.btn.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
+.profile-card{background:linear-gradient(145deg,rgba(124,156,255,.18),rgba(84,224,193,.08));border:1px solid var(--line);border-radius:26px;padding:32px;text-align:center;box-shadow:0 25px 70px rgba(0,0,0,.25)}
+.avatar{width:150px;height:150px;border-radius:50%;margin:0 auto 20px;display:grid;place-items:center;font-size:3.5rem;font-weight:800;color:#0b1020;background:linear-gradient(135deg,var(--accent2),var(--accent));}
+.profile-card h2{margin:8px 0 2px}.profile-card p{margin:0;color:var(--muted)}
+.stats{display:flex;justify-content:center;gap:28px;margin-top:25px}.stats strong{display:block;font-size:1.35rem}.stats small{color:var(--muted)}
+section{padding:75px 0}
+.section-title{font-size:2rem;margin:0 0 8px}.section-sub{color:var(--muted);margin:0 0 32px}
+.about-grid,.project-grid,.skill-grid,.edu-grid{display:grid;gap:18px}
+.about-grid{grid-template-columns:1.2fr .8fr}
+.card{background:rgba(18,26,48,.82);border:1px solid var(--line);border-radius:18px;padding:25px}
+.card p{color:var(--muted);margin-bottom:0}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:18px}.info div{padding:12px 0;border-bottom:1px solid var(--line)}.info small{display:block;color:var(--muted)}
+.skill-grid{grid-template-columns:repeat(3,1fr)}
+.skill{padding:20px;border-radius:15px;background:var(--panel);border:1px solid var(--line)}
+.skill b{display:block;margin-bottom:5px}.skill span{color:var(--muted);font-size:.92rem}
+.project-grid{grid-template-columns:1fr}
+.project{position:relative;overflow:hidden}
+.project-label{display:inline-block;color:var(--accent2);font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.project h3{font-size:1.5rem;margin:10px 0}
+.project ul{color:var(--muted);padding-left:20px}
+.tech{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.tech span{font-size:.82rem;padding:6px 11px;border-radius:20px;background:rgba(124,156,255,.12);color:#cbd7ff}
+.edu-grid{grid-template-columns:repeat(2,1fr)}
+.edu-year{color:var(--accent2);font-size:.85rem;font-weight:700}
+.contact-box{display:flex;align-items:center;justify-content:space-between;gap:25px;background:linear-gradient(120deg,rgba(124,156,255,.16),rgba(84,224,193,.09));border:1px solid var(--line);padding:30px;border-radius:20px}
+.contact-box p{color:var(--muted);margin:5px 0 0}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:.9rem;text-align:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:55px 0}.profile-card{max-width:420px}.about-grid,.skill-grid,.edu-grid{grid-template-columns:1fr}.links{display:none;position:absolute;top:72px;left:0;right:0;background:#111a30;padding:20px 5%;flex-direction:column;gap:15px}.links.open{display:flex}.menu{display:block}.contact-box{align-items:flex-start;flex-direction:column}.stats{gap:18px}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="logo" href="#home">ROHAN<span>.</span></a>
+    <div class="links" id="navLinks">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </div>
+    <button class="menu" id="menuBtn" aria-label="Toggle navigation">Menu</button>
+  </nav>
+</header>
+<main>
+  <div class="wrap hero" id="home">
+    <div>
+      <span class="tag">Student · Aspiring Web Developer</span>
+      <h1>Hi, I'm<br><span>Rathod Rohan.</span></h1>
+      <p class="lead">I’m a student interested in technology and web development. I enjoy learning new skills and building useful projects with web technologies and databases.</p>
+      <div class="actions">
+        <a class="btn" href="#projects">View My Project</a>
+        <a class="btn secondary" href="#contact">Get In Touch</a>
+      </div>
+    </div>
+    <aside class="profile-card">
+      <div class="avatar">RR</div>
+      <h2>Rathod Rohan</h2>
+      <p>Student & Beginner Developer</p>
+      <div class="stats">
+        <div><strong>3+</strong><small>Tech skills</small></div>
+        <div><strong>1</strong><small>Featured project</small></div>
+      </div>
+    </aside>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-sub">A little introduction</p>
+      <div class="about-grid">
+        <div class="card">
+          <h3>Career Objective</h3>
+          <p>To contribute to an organization to the best of my ability while developing new skills through learning and interaction, and working towards achieving new heights.</p>
+        </div>
+        <div class="card info">
+          <div><small>Location</small>Dahegam, Gujarat</div>
+          <div><small>Languages</small>English, Hindi, Gujarati</div>
+          <div><small>Email</small><a href="mailto:rohansrathod2006@gmail.com">Send an email</a></div>
+          <div><small>Phone</small><a href="tel:+919512153434">Call me</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2 class="section-title">My Skills</h2>
+      <p class="section-sub">Technologies and strengths I am developing</p>
+      <div class="skill-grid">
+        <div class="skill"><b>Python</b><span>Basic knowledge of Python programming.</span></div>
+        <div class="skill"><b>HTML</b><span>Basic knowledge of creating web pages.</span></div>
+        <div class="skill"><b>MySQL</b><span>Basic knowledge of database concepts and queries.</span></div>
+        <div class="skill"><b>Teamwork</b><span>Comfortable working with others towards a shared goal.</span></div>
+        <div class="skill"><b>Quick Learner</b><span>Interested in learning new tools and technologies.</span></div>
+        <div class="skill"><b>Communication</b><span>Able to share ideas and communicate with others.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2 class="section-title">Featured Project</h2>
+      <p class="section-sub">A project focused on books and online purchasing</p>
+      <div class="project-grid">
+        <article class="card project">
+          <span class="project-label">Web application</span>
+          <h3>Library Management System – Online Bookstore</h3>
+          <p>A web-based book platform where people can explore available books and purchase the books they want.</p>
+          <ul>
+            <li>Displays books with details and prices.</li>
+            <li>Allows users to browse the collection and select books to buy.</li>
+            <li>Supports placing book orders through the website.</li>
+            <li>Designed to manage book and order information.</li>
+          </ul>
+          <div class="tech"><span>PHP</span><span>MySQL</span><span>HTML</span><span>CSS</span></div>
+        </article>
+      </div>
+      <p style="color:var(--muted);font-size:.88rem;margin-top:14px">Project description is based on the details provided. Add screenshots or a live demo link when available.</p>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <h2 class="section-title">Education</h2>
+      <p class="section-sub">Academic qualifications from my resume</p>
+      <div class="edu-grid">
+        <div class="card">
+          <span class="edu-year">2024 · 85%</span>
+          <h3>Secondary Education</h3>
+          <p>Creative International School, Dahegam</p>
+        </div>
+        <div class="card">
+          <span class="edu-year">2022 · 78%</span>
+          <h3>Primary Education</h3>
+          <p>Rajasthan Samaj Seva Sangh, Dahegam</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <div><h2 class="section-title">Let's Connect</h2><p>Have an opportunity or want to discuss a project? Feel free to contact me.</p></div>
+        <a class="btn" href="mailto:rohansrathod2006@gmail.com">Email Me</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> Rathod Rohan. Built with HTML and CSS.</div></footer>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+</script>
+</body>
+</html>
